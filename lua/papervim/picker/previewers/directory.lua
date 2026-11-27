@@ -4,12 +4,17 @@ local ui = require "papervim.picker.ui"
 
 ---@param dir string
 ---@param filename string
----@param type picker.filetype
+---@param type picker.filetype?
 ---@param executable boolean?
 ---@param buf integer
 ---@param row integer
 local function render_item(dir, filename, type, executable, buf, row)
   local icon, icon_hl, hl, link = "", nil, nil, nil
+  local path = vim.fs.joinpath(dir, filename)
+  if not type then
+    local stat = vim.uv.fs_stat(path)
+    type = stat and stat.type or "file"
+  end
   if type == "file" then
     icon, icon_hl = ui.icon.file(filename)
     if executable then hl = "MiniIconsGreen" end
@@ -18,10 +23,11 @@ local function render_item(dir, filename, type, executable, buf, row)
     hl = "Directory"
   elseif type == "link" then
     icon, icon_hl = ui.icon.file(filename)
-    link = vim.uv.fs_readlink(vim.fs.joinpath(dir, filename))
+    link = vim.uv.fs_readlink(path)
     if not link then hl = "Error" end
   else
     icon, icon_hl = ui.icon.unix(type)
+    hl = icon_hl
   end
 
   local cursor = ui.cursor(buf, row)

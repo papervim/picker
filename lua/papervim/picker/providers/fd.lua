@@ -67,7 +67,7 @@ local function show(args)
     end,
     ---@param item string
     render = function(item, buf, row)
-      dir_previewer.render_item(dir, item, item:sub(#item, #item) == "/" and "directory" or "file", false, buf, row)
+      dir_previewer.render_item(dir, item, nil, false, buf, row)
     end,
     use_preview_win = true,
     ---@param item string
