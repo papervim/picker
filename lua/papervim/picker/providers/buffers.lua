@@ -25,7 +25,7 @@ return function()
     preview = function(idx, win)
       if not win then return end
       if not idx then
-        vim.api.nvim_win_set_buf(win, require "papervim.empty_buf")
+        vim.api.nvim_win_set_buf(win, require "papervim.picker.empty_buf")
         return
       end
 

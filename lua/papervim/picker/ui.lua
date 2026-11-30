@@ -93,8 +93,7 @@ local function show(opts)
   ---@type integer?
   local preview_win
   if opts.use_preview_win then
-    local empty_buf = require "papervim.empty_buf"
-    preview_win = vim.api.nvim_open_win(empty_buf, false, configs.preview)
+    preview_win = vim.api.nvim_open_win(require "papervim.picker.empty_buf", false, configs.preview)
     vim.wo[preview_win].winhighlight = "WinBar:NormalFloat,WinBarNC:NormalFloat"
   end
 

@@ -99,7 +99,7 @@ return function(args)
       clear_last_hl()
       if not win then return end
       if not item then
-        vim.api.nvim_win_set_buf(win, require "papervim.empty_buf")
+        vim.api.nvim_win_set_buf(win, require "papervim.picker.empty_buf")
         return
       end
       local buf = preview_file(item.path)

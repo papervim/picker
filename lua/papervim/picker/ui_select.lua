@@ -19,12 +19,12 @@ return function(items, opts, on_choice)
     use_preview_win = opts.preview_item ~= nil,
     preview = opts.preview_item and function(idx, win)
       if not idx then
-        vim.api.nvim_win_set_buf(win, require "papervim.empty_buf")
+        vim.api.nvim_win_set_buf(win, require "papervim.picker.empty_buf")
         return
       end
 
       local result = opts.preview_item(items[idx]) or {}
-      vim.api.nvim_win_set_buf(win, result.buf or require "papervim.empty_buf")
+      vim.api.nvim_win_set_buf(win, result.buf or require "papervim.picker.empty_buf")
       if result.pos then
         pcall(vim.api.nvim_win_set_cursor, win, result.pos)
       end

@@ -74,7 +74,7 @@ local function show(args)
     preview = function(item, win)
       if not win then return end
       local buf, is_dir = preview(vim.fs.joinpath(dir, item))
-      vim.api.nvim_win_set_buf(win, buf or require "papervim.empty_buf")
+      vim.api.nvim_win_set_buf(win, buf or require "papervim.picker.empty_buf")
       if is_dir then
         vim.wo[win].number = false
         vim.wo[win].relativenumber = false
