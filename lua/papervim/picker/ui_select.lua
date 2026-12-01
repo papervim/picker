@@ -6,7 +6,6 @@ local fuzzy = require "papervim.picker.fuzzy"
 ---@param on_choice fun(item: T|nil, idx: integer|nil)
 ---@diagnostic disable-next-line: duplicate-set-field
 return function(items, opts, on_choice)
-  vim.print(opts.kind)
   fuzzy.show(items, {
     format = opts.format_item or tostring,
     on_choice = function(idx)
