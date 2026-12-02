@@ -151,32 +151,27 @@ local function show(opts)
     end,
   })
 
-  local function prev()
-    local count = line_count(list_buf)
-    if count == 0 then return end
-    local row = unpack(vim.api.nvim_win_get_cursor(list_win))
-    vim.api.nvim_win_set_cursor(list_win, { row == 1 and count or row - 1, 0 })
-    do_preview()
+  ---@param dir 1 | -1
+  local function move(dir)
+    return function()
+      local count = line_count(list_buf)
+      if count == 0 then return end
+      local row = unpack(vim.api.nvim_win_get_cursor(list_win)) - 1
+      vim.api.nvim_win_set_cursor(list_win, { (row + dir * vim.v.count1) % count + 1, 0 })
+      do_preview()
+    end
   end
 
-  local function next()
-    local count = line_count(list_buf)
-    if count == 0 then return end
-    local row = unpack(vim.api.nvim_win_get_cursor(list_win))
-    vim.api.nvim_win_set_cursor(list_win, { row == count and 1 or row + 1, 0 })
-    do_preview()
-  end
-
-  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "<Down>", "", { callback = next })
-  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "j", "", { callback = next })
-  vim.api.nvim_buf_set_keymap(prompt_buf, "i", "<Down>", "", { callback = next })
-  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "	", "", { callback = next })
-  vim.api.nvim_buf_set_keymap(prompt_buf, "i", "	", "", { callback = next })
-  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "<Up>", "", { callback = prev })
-  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "k", "", { callback = prev })
-  vim.api.nvim_buf_set_keymap(prompt_buf, "i", "<Up>", "", { callback = prev })
-  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "<S-Tab>", "", { callback = prev })
-  vim.api.nvim_buf_set_keymap(prompt_buf, "i", "<S-Tab>", "", { callback = prev })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "<Down>", "", { callback = move(1) })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "j", "", { callback = move(1) })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "i", "<Down>", "", { callback = move(1) })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "	", "", { callback = move(1) })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "i", "	", "", { callback = move(1) })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "<Up>", "", { callback = move(-1) })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "k", "", { callback = move(-1) })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "i", "<Up>", "", { callback = move(-1) })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "n", "<S-Tab>", "", { callback = move(-1) })
+  vim.api.nvim_buf_set_keymap(prompt_buf, "i", "<S-Tab>", "", { callback = move(-1) })
 
   local function abort() this:abort() end
   local function confirm() this:confirm() end
